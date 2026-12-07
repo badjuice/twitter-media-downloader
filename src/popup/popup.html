@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Twitter Media Downloader</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="ph">
+    <img src="../../icons/icon48.png" alt="" width="28" height="28">
+    <div class="ph-t"><b>Twitter Media Downloader</b><span id="ver"></span></div>
+    <button type="button" class="btn info" data-open="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      Open Settings
+    </button>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Downloads">
+    <button type="button" role="tab" data-tab="active" class="tone-blue">
+      <span class="dot"></span>In progress <span class="pill-count" id="cActive"></span></button>
+    <button type="button" role="tab" data-tab="failed" class="tone-red">
+      <span class="dot"></span>Failed <span class="pill-count" id="cFailed"></span></button>
+    <button type="button" role="tab" data-tab="done" class="tone-green">
+      <span class="dot"></span>Done <span class="pill-count" id="cDone"></span></button>
+  </nav>
+
+  <div class="problem" id="problem" role="alert" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5"/><path d="M12 16.5h.01"/><path d="M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+    <span id="problemMsg"></span>
+    <button type="button" class="x" id="problemX" title="Dismiss" aria-label="Dismiss">×</button>
+  </div>
+  <div class="bar" id="bar"></div>
+  <ul class="list" id="list" role="tabpanel"></ul>
+  <div class="empty" id="empty" hidden></div>
+
+  <footer class="pf">
+    <label class="mini tone-orange" title="Show the download button when hovering a post's media">
+      <input type="checkbox" id="qHover"><span class="sw" aria-hidden="true"></span>Hover button</label>
+    <label class="mini tone-violet" title="Skip media you've already downloaded">
+      <input type="checkbox" id="qDupes"><span class="sw" aria-hidden="true"></span>Skip duplicates</label>
+  </footer>
+
+  <script src="../shared/settings.js"></script>
+  <script src="../shared/errors.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twitter Media Downloader</title>
+  <link rel="icon" href="../../icons/icon32.png">
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="side">
+      <div class="brand">
+        <img src="../../icons/icon128.png" alt="" width="36" height="36">
+        <div><b>Twitter Media Downloader</b><span class="ver" id="ver"></span></div>
+      </div>
+      <nav class="nav" aria-label="Sections">
+        <a href="#settings" data-page="settings" class="tone-blue">
+          <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span>
+          <span class="nl">Settings<small>Folders, names, behaviour</small></span>
+        </a>
+        <a href="#history" data-page="history" class="tone-teal">
+          <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 8v4l3 2"/></svg></span>
+          <span class="nl">History<small>Everything you saved</small></span>        </a>
+        <a href="#changelog" data-page="changelog" class="tone-pink">
+          <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 18.5 12 15.6 7 18.5l1.4-5.7L4 9l5.8-.7z"/></svg></span>
+          <span class="nl">What's new<small>Changelog</small></span>
+        </a>
+      </nav>
+      <footer class="credits">
+        <span>Made by <a href="https://github.com/badjuice" target="_blank" rel="noopener" title="BadJuice on GitHub">BadJuice</a></span>
+        <a href="https://github.com/badjuice/twitter-media-downloader" target="_blank" rel="noopener" class="star" title="Like it? A star on GitHub helps others find it">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.7 6.3.9-4.55 4.43 1.07 6.27L12 17.15 6.38 20.1l1.07-6.27L2.9 9.4l6.3-.9z"/></svg>
+          Star project on GitHub
+        </a>
+        <small>Built with <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a> · GPL-2.0</small>
+      </footer>
+    </aside>
+
+    <main>
+      <!-- ============================== SETTINGS -->
+      <section class="page" id="page-settings" data-page="settings">
+        <header class="page-h">
+          <div><h1>Settings</h1><p class="sub">Hover a post's media for the download button, or right-click it.</p></div>
+          <span id="savedFlag" class="flag" aria-live="polite"></span>
+        </header>
+
+        <section class="card tone-blue">
+          <div class="card-h">
+            <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+            <div><h2>Where files go</h2><p>Main folder, how files are sorted, and how they're named</p></div>
+          </div>
+          <label class="field">
+            <span class="lbl">Folder inside Downloads</span>
+            <input id="folder" type="text" spellcheck="false" placeholder="(Downloads root)">
+          </label>
+          <div class="field">
+            <span class="lbl">Organize into folders</span>
+            <div class="org" role="radiogroup" aria-label="Folder structure" id="org">
+              <button type="button" role="radio" data-v="user" data-tip="One folder per account (@name). Keeps everything from the same person together.&#10;Twitter/someone/2026-12-04_Sunset at the beach_1864212345678901234.jpg">
+                <b>By user</b><small>Twitter/someone/…</small></button>
+              <button type="button" role="radio" data-v="type" data-tip="Separate folders for Videos, GIFs and Images, whoever posted them.&#10;Twitter/Images/2026-12-04_Sunset at the beach_1864212345678901234.jpg">
+                <b>By media type</b><small>Twitter/Images/…</small></button>
+              <button type="button" role="radio" data-v="flat" data-tip="No subfolders: every file goes straight into the main folder. The file name still says where it came from.&#10;Twitter/2026-12-04_Sunset at the beach_1864212345678901234.jpg">
+                <b>All in one folder</b><small>Twitter/…</small></button>
+              <button type="button" role="radio" data-v="custom" data-tip="Write the whole path yourself with tokens. Use / to make subfolders, e.g. {type}/{user}/{text}.">
+                <b>Custom</b><small>your own pattern</small></button>
+            </div>
+          </div>
+          <label class="field">
+            <span class="lbl" id="tplLabel">File name</span>
+            <input id="template" type="text" spellcheck="false">
+          </label>
+          <div class="chips" id="chips" aria-label="Insert a token"></div>
+          <div class="preview"><span class="pv-l">Preview</span><code id="preview"></code></div>
+          <p class="hint" id="tplHint"></p>
+        </section>
+
+        <section class="card tone-violet">
+          <div class="card-h">
+            <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span>
+            <div><h2>Duplicates</h2><p>Never save the same file twice</p></div>
+          </div>
+          <label class="toggle">
+            <input id="preventDuplicates" type="checkbox">
+            <span class="sw" aria-hidden="true"></span>
+            <span><b>Don't download the same media twice</b><small>Remembers every video, GIF and image you save, including the same file shared in several posts.</small></span>
+          </label>
+          <label class="toggle">
+            <input id="allowIfDeleted" type="checkbox">
+            <span class="sw" aria-hidden="true"></span>
+            <span><b>Allow again if I deleted the file</b><small>If the saved file no longer exists on disk, it can be downloaded again.</small></span>
+          </label>
+        </section>
+
+        <section class="card tone-orange">
+          <div class="card-h">
+            <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-6 1.5L10 20z"/></svg></span>
+            <div><h2>Behaviour</h2><p>The hover button, marks on posts and the save dialog</p></div>
+          </div>
+          <div class="row">
+            <span><b>Downloads at once</b><small>How many files download at the same time. The rest wait their turn. Useful for a whole page: fewer is gentler on a slow connection.</small></span>
+            <div class="seg" role="radiogroup" data-key="maxDownloads">
+              <button type="button" data-v="1" data-tip="One file at a time">1</button>
+              <button type="button" data-v="2" data-tip="Two at a time (default)">2</button>
+              <button type="button" data-v="3" data-tip="Three at a time">3</button>
+              <button type="button" data-v="4" data-tip="Four at a time">4</button>
+              <button type="button" data-v="5" data-tip="Five at a time">5</button>
+            </div>
+          </div>
+          <label class="toggle">
+            <input id="gifBar" type="checkbox">
+            <span class="sw" aria-hidden="true"></span>
+            <span><b>Progress bar on GIFs</b><small>A thin bar along the bottom of every playing GIF shows how far it is through its loop. Click or drag it to jump. Players with their own seek bar are left alone.</small></span>
+          </label>
+          <label class="toggle">
+            <input id="hoverButton" type="checkbox">
+            <span class="sw" aria-hidden="true"></span>
+            <span><b>Show download button on hover</b><small>A small button appears over a post's media when you hover it.</small></span>
+          </label>
+          <label class="toggle">
+            <input id="alwaysShowButton" type="checkbox">
+            <span class="sw" aria-hidden="true"></span>
+            <span><b>Always show the button</b><small>Keep a small download button on every post's media (bottom corner, on the side chosen below), with its type and size, instead of only while hovering.</small></span>
+          </label>
+          <label class="toggle">
+            <input id="markSaved" type="checkbox">
+            <span class="sw" aria-hidden="true"></span>
+            <span><b>Mark posts</b><small>A green frame and ✓ on posts you already downloaded (shown a little darker), a red frame and ✗ on failed ones, blue while downloading.</small></span>
+          </label>
+          <div class="row">
+            <span><b>Button position</b><small>Which corner of the picture the button sits in</small></span>
+            <div class="seg" role="radiogroup" data-key="hoverCorner">
+              <button type="button" data-v="top-left">Top left</button>
+              <button type="button" data-v="top-right">Top right</button>
+            </div>
+          </div>
+          <label class="toggle">
+            <input id="saveAs" type="checkbox">
+            <span class="sw" aria-hidden="true"></span>
+            <span><b>Ask where to save each file</b><small>Shows the browser's Save As dialog every time.</small></span>
+          </label>
+          <div class="row">
+            <span><b>Browser's download bubble</b><small>The browser's own downloads popup that opens after each finished file. Follow downloads in this extension's popup instead.</small></span>
+            <div class="seg" role="radiogroup" data-key="bubble">
+              <button type="button" data-v="during" data-tip="Hidden while this extension is saving files, back on a few seconds after the last one finishes. Other downloads finishing at the same time won't show it either.">While saving</button>
+              <button type="button" data-v="always" data-tip="Never pops up, for any download, as long as this extension is enabled. Downloads are still listed in the browser's downloads page (Ctrl+J).">Always hide</button>
+              <button type="button" data-v="show" data-tip="Leave the browser's bubble alone.">Show</button>
+            </div>
+            <p id="uiErr" class="ui-err" hidden></p>
+          </div>
+        </section>
+      </section>
+
+      <!-- ============================== HISTORY -->
+      <section class="page tone-teal" id="page-history" data-page="history" hidden>
+        <header class="page-h">
+          <div><h1>History</h1><p class="sub">Everything you've downloaded. Forgetting an item lets it be downloaded again; files on disk are never touched.</p></div>
+        </header>
+        <div class="stats" id="stats"></div>
+        <div class="card">
+          <div class="h-tools">
+            <input id="search" type="search" placeholder="Search by text, user or file…" spellcheck="false">
+            <div class="filters" id="kindFilter" role="radiogroup" aria-label="Filter by type">
+              <button type="button" data-k="" aria-checked="true">All</button>
+              <button type="button" data-k="video" class="kind video">Videos</button>
+              <button type="button" data-k="gif" class="kind gif">GIFs</button>
+              <button type="button" data-k="image" class="kind image">Images</button>
+            </div>
+            <div class="h-actions">
+              <button type="button" id="clear" class="btn danger" title="Forget everything: nothing will count as downloaded anymore, so all of it could be downloaded again. Files on disk stay.">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Forget all</button>
+            </div>
+          </div>
+          <div id="confirm" class="confirm" hidden>
+            <span>Forget all <b id="cCount"></b> entries? Files on disk are not touched, but these items could be downloaded again.</span>
+            <button type="button" id="cYes" class="btn danger">Forget all</button>
+            <button type="button" id="cNo" class="btn ghost">Cancel</button>
+          </div>
+          <ul id="history" class="history"></ul>
+          <p id="empty" class="empty" hidden>Nothing downloaded yet.</p>
+          <button type="button" id="more" class="btn ghost more" hidden>Show more</button>
+        </div>
+      </section>
+
+      <!-- ============================== CHANGELOG -->
+      <section class="page tone-pink" id="page-changelog" data-page="changelog" hidden>
+        <header class="page-h">
+          <div><h1>What's new</h1><p class="sub">Every change, newest first.</p></div>
+        </header>
+        <div class="legend">
+          <span class="badge added">Added</span><span class="badge changed">Changed</span><span class="badge removed">Removed</span><span class="badge fixed">Fixed</span>
+        </div>
+        <div id="clog" class="clog"><p class="muted">Loading…</p></div>
+      </section>
+    </main>
+  </div>
+  <script src="../shared/settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

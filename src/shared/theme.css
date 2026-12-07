@@ -1,0 +1,87 @@
+/* Shared look for extension pages (settings, popup). Each area gets a colour "tone":
+   blue = files & folders, violet = duplicates, orange = behaviour / main actions,
+   teal = history / done, pink = what's new, green = success, red = failed / destructive. */
+:root {
+  --bg: #f5f6f8; --card: #ffffff; --text: #17181a; --muted: #686d74; --line: #e4e6ea; --field: #f1f2f4;
+  --orange: #1d9bf0; --blue: #2563eb; --violet: #7c3aed; --teal: #0d9488; --pink: #db2777;
+  --green: #16a34a; --red: #dc2626; --amber: #d97706;
+  --k-video: var(--blue); --k-gif: var(--pink); --k-image: var(--teal);
+  --tone: var(--orange);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0e10; --card: #17181b; --text: #ebecee; --muted: #9aa0a7; --line: #2a2c31; --field: #212328;
+    --orange: #4cb4f7; --blue: #60a5fa; --violet: #a78bfa; --teal: #2dd4bf; --pink: #f472b6;
+    --green: #4ade80; --red: #f87171; --amber: #fbbf24;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+/* `hidden` must always win over component display rules (flex/grid), or hidden things stay visible. */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: inherit; }
+svg { display: block; flex: none; }
+
+/* colour helpers */
+.tone-orange { --tone: var(--orange); } .tone-blue { --tone: var(--blue); } .tone-violet { --tone: var(--violet); }
+.tone-teal { --tone: var(--teal); } .tone-pink { --tone: var(--pink); } .tone-green { --tone: var(--green); }
+.tone-red { --tone: var(--red); } .tone-amber { --tone: var(--amber); }
+
+/* icon tile: tinted square with an icon in the tone colour */
+.tile { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; flex: none;
+  background: color-mix(in srgb, var(--tone) 15%, transparent); color: var(--tone); }
+.tile svg { width: 18px; height: 18px; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid transparent; border-radius: 9px;
+  padding: 7px 12px; font: 600 12.5px/1.1 system-ui, -apple-system, "Segoe UI", sans-serif; cursor: pointer; white-space: nowrap;
+  color: var(--tone); background: color-mix(in srgb, var(--tone) 13%, transparent); transition: background .12s, transform .08s, box-shadow .12s; }
+.btn:hover { background: color-mix(in srgb, var(--tone) 22%, transparent); }
+.btn:active { transform: scale(.97); }
+.btn:focus-visible { outline: 2px solid var(--tone); outline-offset: 2px; }
+.btn svg { width: 15px; height: 15px; }
+.btn.primary { --tone: var(--orange); background: var(--orange); color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.btn.primary:hover { background: color-mix(in srgb, var(--orange) 88%, #fff); }
+.btn.danger { --tone: var(--red); }
+.btn.success { --tone: var(--green); }
+.btn.info { --tone: var(--blue); }
+.btn.ghost { --tone: var(--muted); color: var(--text); background: var(--field); border-color: var(--line); }
+.btn.ghost:hover { background: color-mix(in srgb, var(--field) 70%, var(--line)); }
+.btn.icon { width: 30px; height: 30px; padding: 0; border-radius: 8px; }
+.btn[disabled] { opacity: .45; cursor: default; pointer-events: none; }
+
+/* count pill */
+.pill-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
+  font: 700 11px/1 system-ui, sans-serif; color: var(--tone); background: color-mix(in srgb, var(--tone) 16%, transparent); font-variant-numeric: tabular-nums; }
+.pill-count:empty { display: none; }
+
+/* switches */
+.toggle { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; cursor: pointer; }
+.toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.toggle b { display: block; font-weight: 600; }
+.toggle small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.sw { flex: none; width: 36px; height: 21px; border-radius: 999px; background: var(--line); position: relative; margin-top: 1px; transition: background .15s; }
+.sw::after { content: ""; position: absolute; top: 2.5px; left: 2.5px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .15s; }
+.toggle input:checked + .sw { background: var(--tone); }
+.toggle input:checked + .sw::after { transform: translateX(15px); }
+.toggle input:focus-visible + .sw { outline: 2px solid var(--tone); outline-offset: 2px; }
+.toggle input:disabled + .sw, .toggle input:disabled ~ span { opacity: .45; }
+
+/* change-type badges */
+/* each change type has a colour and an icon (--ic, used as a mask so it takes the tone colour) */
+.added { --tone: var(--green); --ic: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M12 5v14M5 12h14'/></svg>"); }
+.changed { --tone: var(--blue); --ic: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M4 8.5h14l-3.5-3.5M20 15.5H6l3.5 3.5'/></svg>"); }
+.removed { --tone: var(--red); --ic: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14'/></svg>"); }
+.fixed { --tone: var(--amber); --ic: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M14.5 5.5a4 4 0 0 0-5.2 5.2L4 16l4 4 5.3-5.3a4 4 0 0 0 5.2-5.2L16 12l-3.2-.8L12 8z'/></svg>"); }
+.badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 3px 8px 3px 6px; border-radius: 6px; color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 15%, transparent); }
+.badge::before { content: ""; width: 11px; height: 11px; flex: none; background: currentColor;
+  -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+
+/* media kind chip / thumb placeholder */
+.kind { --tone: var(--muted); }
+.kind.video { --tone: var(--k-video); } .kind.gif { --tone: var(--k-gif); } .kind.image { --tone: var(--k-image); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
