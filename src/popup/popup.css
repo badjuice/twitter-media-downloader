@@ -29,7 +29,6 @@ body { display: flex; flex-direction: column; max-height: 580px; min-height: 300
 .bar input:focus { border-color: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 20%, transparent); }
 .bar .sp { flex: 1; }
 .bar .note { color: var(--muted); font-size: 12px; }
-  background: color-mix(in srgb, var(--red) 9%, transparent); border: 1px solid color-mix(in srgb, var(--red) 35%, var(--line)); }
 
 .list { list-style: none; margin: 0; padding: 0 6px 6px; overflow-y: auto; flex: 1; min-height: 0; }
 .it { display: grid; grid-template-columns: 42px 1fr auto; gap: 10px; align-items: center; padding: 8px 6px; border-radius: 11px; position: relative; }

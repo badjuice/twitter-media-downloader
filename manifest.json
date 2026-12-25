@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Twitter Media Downloader",
   "short_name": "TMD",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "homepage_url": "https://github.com/badjuice/twitter-media-downloader",
   "description": "Download videos, GIFs and photos from Twitter / X in their best quality. Hover button, right-click menu, whole pages, no duplicates.",
   "minimum_chrome_version": "116",

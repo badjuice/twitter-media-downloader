@@ -3,6 +3,11 @@
 Every change to Twitter Media Downloader, newest first. Entries are grouped as **Added**, **Changed**, **Removed** and **Fixed**.
 This file is also shown in the "What's new" section of the extension's settings page.
 
+## [0.1.2] - 2026-12-25
+
+### Fixed
+- **Empty space on the left of the toolbar popup's lists.** Every row in *In progress*, *Failed* and *Done* started about 40 pixels in from the left edge. A broken line in the popup's style sheet made the browser ignore the list's own layout and fall back to its default indent; the line is gone, so rows now line up with the search box and tabs.
+
 ## [0.1.1] - 2026-12-07
 
 ### Fixed
