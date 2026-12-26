@@ -4,6 +4,12 @@
 
 <p align="center">Save videos, GIFs and photos from Twitter / X in their best quality, in one click.</p>
 
+<p align="center">
+  <img src="docs/popup.png" height="220" alt="Download manager">
+  &nbsp;
+  <img src="docs/settings.png" height="220" alt="Settings">
+</p>
+
 ## What it does
 
 - **Hover and click.** A download button appears on any post's photo, video or GIF and shows the size first.
